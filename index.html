@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4a39">
+  <title>Hako — build your perfect bento</title>
+  <meta name="description" content="Drag your favourites into the box. Make lunch yours.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-on">
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <p><span>Build it.</span><span>Pack it.</span><span>Eat it.</span></p>
+    <small>tap to skip</small>
+  </div>
+
+  <div class="posters" aria-hidden="true">
+    <span class="poster p1">お弁当</span>
+    <span class="poster p2">できたて</span>
+    <span class="poster p3">昼ごはん</span>
+    <span class="poster p4">箱</span>
+  </div>
+
+  <section class="banner" id="banner">
+    <div class="banner-art" aria-hidden="true"><img class="float f1" src="assets/food/katsu.webp" alt=""><img class="float f2" src="assets/food/gyoza.webp" alt=""><img class="float f3" src="assets/food/salmon.webp" alt=""><img class="float f4" src="assets/food/ebi.webp" alt=""><img class="float f5" src="assets/food/tamago.webp" alt=""><img class="float f6" src="assets/food/cucumber.webp" alt=""></div>
+    <div class="banner-copy">
+      <h1>Build your perfect bento</h1>
+      <p>Pick your favorites. Build your box. Make lunch yours.</p>
+      <button type="button" class="btn start" id="start">Start building</button>
+    </div>
+    <div class="marquee" aria-hidden="true"><div><span>Chicken katsu</span><span>Yaki gyoza</span><span>Salmon</span><span>Karaage</span><span>Takuan</span><span>お弁当</span><span>Chicken katsu</span><span>Yaki gyoza</span><span>Salmon</span><span>Karaage</span><span>Takuan</span><span>お弁当</span><span>Chicken katsu</span><span>Yaki gyoza</span><span>Salmon</span><span>Karaage</span><span>Takuan</span><span>お弁当</span><span>Chicken katsu</span><span>Yaki gyoza</span><span>Salmon</span><span>Karaage</span><span>Takuan</span><span>お弁当</span></div></div>
+  </section>
+
+  <div class="app" id="app">
+    <header class="top">
+      <a class="brand" href="#app" aria-label="Hako bento, home"><b>箱</b> Hako</a>
+      <nav class="steps" id="steps" aria-label="Build steps"></nav>
+      <button class="sound" id="sound" type="button" aria-pressed="false">Sound off</button>
+    </header>
+
+    <section class="dock" id="dock" aria-labelledby="stepTitle">
+      <div class="step-head">
+        <p id="stepCount"></p>
+        <h2 id="stepTitle"></h2>
+        <p id="stepHint"></p>
+      </div>
+      <ul class="foods" id="foods"></ul>
+      <div class="base" id="base"></div>
+      <div class="step-nav">
+        <button type="button" id="prev" class="btn plain">Back</button>
+        <button type="button" id="next" class="btn">Next step</button>
+      </div>
+    </section>
+
+    <main class="stage" id="stage">
+      <div class="tray-wrap" id="trayWrap">
+        <div class="tray" id="tray" aria-label="Your bento box"></div>
+        <div class="lid" id="lid" aria-hidden="true">
+          <div class="obi"><b>お弁当</b><span>Hako</span></div>
+        </div>
+        <div class="hint" id="hint" aria-hidden="true">
+          <svg viewBox="0 0 48 56" width="44" height="52"><path d="M17 30V8a4 4 0 0 1 8 0v18l2-1a4 4 0 0 1 6 1 4 4 0 0 1 6 2 4 4 0 0 1 6 3v8c0 9-6 15-15 15-7 0-10-3-14-9L9 34c-2-4 3-7 6-3z" fill="#fff8e8" stroke="#211c19" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <span>Drag your food into the box</span>
+        </div>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+
+    <aside class="receipt" aria-labelledby="receiptTitle">
+      <div class="paper">
+        <h2 id="receiptTitle">Your bento</h2>
+        <ul id="lines"></ul>
+        <p class="empty" id="empty">Nothing in the box yet.</p>
+        <div class="total"><span>Total</span><output id="total">$0</output></div>
+        <div class="barcode" aria-hidden="true"></div>
+        <button type="button" class="btn pack" id="pack" disabled>Pack my bento</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle" class="reveal">Lunch in three moves</h2>
+    <ol>
+      <li class="reveal"><img src="assets/food/katsu.webp" alt=""><h3>Drag it</h3><p>Pull your favorites into the box.</p></li>
+      <li class="reveal"><img src="assets/food/rice.webp" alt=""><h3>Pack it</h3><p>Close the lid and tie the band.</p></li>
+      <li class="reveal"><img src="assets/food/salmon.webp" alt=""><h3>Eat it</h3><p>Add your address and place the order.</p></li>
+    </ol>
+  </section>
+
+  <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle" hidden>
+    <div class="done-card">
+      <h2 id="doneTitle">Your bento is ready 🍱</h2>
+      <p class="done-total" id="doneTotal"></p>
+      <p id="doneNote"></p>
+      <div class="done-actions">
+        <button type="button" class="btn pack" id="order">Order now</button>
+        <button type="button" class="btn plain" id="edit">Keep editing</button>
+      </div>
+    </div>
+    <form class="checkout" id="checkout" hidden>
+      <h2>Where to?</h2>
+      <p id="formTotal"></p>
+      <button type="button" class="btn autofill" id="autofill">Autofill demo details</button>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[0-9+ ]{10,16}" title="At least 10 digits" autocomplete="tel"></label>
+      <label>Delivery address<textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+      <label>Delivery time<select name="time"><option>As soon as possible</option><option>In 1 hour</option><option>Tomorrow lunch</option></select></label>
+      <button type="submit" class="btn pack">Place order</button>
+      <button type="button" class="btn plain" id="back">Back</button>
+    </form>
+    <div class="delivery" id="delivery" hidden>
+      <h2 id="deliveryTitle" aria-live="polite"></h2>
+      <div class="road" aria-hidden="true">
+        <div class="rider" id="rider"><svg viewBox="0 0 90 60" width="90" height="60"><rect x="4" y="8" width="30" height="24" rx="4" fill="#d8391f" stroke="#211c19" stroke-width="3"/><path d="M12 42h40l12-24h10M52 42l-8-14H20" fill="none" stroke="#f7eed9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#211c19" stroke="#f4a12e" stroke-width="4"><circle cx="18" cy="46" r="10"/><circle cx="72" cy="46" r="10"/></g></svg></div>
+      </div>
+      <ol id="stages"><li>Order received</li><li>Cooking</li><li>On the way</li><li>Delivered</li></ol>
+      <p id="deliveryNote"></p>
+      <button type="button" class="btn start" id="again" hidden>Build another</button>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" role="group" aria-label="Food options" hidden>
+    <strong id="menuName"></strong>
+    <button type="button" id="menuChange">Change</button>
+    <button type="button" id="menuRemove">Remove</button>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <noscript><p class="noscript">Turn on JavaScript to build your bento.</p></noscript>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
